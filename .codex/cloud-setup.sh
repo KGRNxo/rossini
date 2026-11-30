@@ -52,8 +52,12 @@ if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
 fi
 
 # Versioned third-party installations, limited to the Codex Cloud runtime.
-# Context Mode is exposed by the existing repo-scoped .codex/config.toml.
+# A repo-scoped definition would override the local Codex server, so register it only here.
 npm install --global --no-audit --no-fund context-mode@1.0.169
+mkdir -p "$HOME/.codex"
+if ! grep -qs '^\[mcp_servers\.context-mode\]' "$HOME/.codex/config.toml"; then
+  printf '\n[mcp_servers.context-mode]\ncommand = "context-mode"\nenv = { CONTEXT_MODE_PLATFORM = "codex" }\n' >> "$HOME/.codex/config.toml"
+fi
 npx --yes impeccable@4.8.0 install -y --providers=codex --scope=global
 
 verify
