@@ -8,4 +8,4 @@ description: Für neue Features, Bugfixes, Refactorings, Migrationen, Performanc
 4. Vollständig umsetzen mit relevanten Fehlerfällen, Sicherheit, Datenschutz, Datenintegrität, Accessibility, Migration und Rückwärtskompatibilität.
 5. Context-Mode-Sandbox, Index und Batch bei Verfügbarkeit für große Outputs einsetzen; Diagnosen erhalten.
 6. Relevante Tests, Lint, Builds und Regressionen wirklich ausführen, Diff prüfen. Keine behaupteten Prüferfolge ohne Ausführung.
-7. Keine automatischen Merges; Ergebnisse, nicht gelaufene Prüfungen und Risiken berichten. Ponytail full nur nach Bestätigung.
+7. Ergebnisse, nicht gelaufene Prüfungen und Risiken berichten. Ponytail full nur nach Bestätigung.
